@@ -27,9 +27,10 @@ Please refer to [VideoPose3D](https://github.com/facebookresearch/VideoPose3D) t
 ```
 code_root/
 └── data/
-	├── data_2d_h36m_gt.npz
-	├── data_2d_h36m_cpn_ft_h36m_dbb.npz
-	└── data_3d_h36m.npz
+	└── human36m/
+		├── data_2d_h36m_gt.npz
+		├── data_2d_h36m_cpn_ft_h36m_dbb.npz
+		└── data_3d_h36m.npz
 ```
 ### Training
 #### Motion Fine-Tuning Model
@@ -37,13 +38,18 @@ Before the training, you need to generate estimated 3D poses from a state-of-the
 
 #### Skeleton Model
 ```
-python run_training.py -a skelmodel
+python run_skeleton_model.py [--resume <path_to_skeleton_model.keras>]
 ```
 
-### Evaluation
+### Evaluation (metrics)
+
+#### MoCoSys full module
+```
+python run_evaluation.py --skel_model_path <path_to_skeleton_model.keras> --mft_model_path <path_to_motion_fine_tuning_model.keras> --metrics [-k <2D keypoints source>] [--estimator <estimator>]
+```
 #### Motion Fine-Tuning Model
 
 #### Skeleton Model
 ```
-python run_evaluation.py 
+python run_skeleton_model.py --resume <path_to_skeleton_model.keras> --evaluate
 ```
